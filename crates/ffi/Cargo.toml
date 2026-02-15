@@ -1,0 +1,18 @@
+[package]
+name = "ffi"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+# Internal dependencies
+nucleus = { workspace = true }
+mantle = { workspace = true }
+
+# External dependencies
+thiserror = { workspace = true }
+interoptopus = { workspace = true }
+libc = "0.2"
+
+[lib]
+crate-type = ["lib", "staticlib"]

@@ -1,0 +1,35 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Version>0.1.0</Version>
+    <PackageId>Earth</PackageId>
+    <Title>Earth</Title>
+    <!-- Rust build profile: set CARGO_PROFILE=release to override -->
+    <CargoProfile Condition="'$(CargoProfile)'==''">debug</CargoProfile>
+    <NativeLibDir>../../../../target/$(CargoProfile)</NativeLibDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Copy the Rust cdylib to the output directory -->
+    <None Include="$(NativeLibDir)/libearth_native.so" Condition="Exists('$(NativeLibDir)/libearth_native.so')">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>libearth_native.so</Link>
+      <Pack>true</Pack>
+      <PackagePath>runtimes/linux-x64/native</PackagePath>
+    </None>
+    <None Include="$(NativeLibDir)/earth_native.dll" Condition="Exists('$(NativeLibDir)/earth_native.dll')">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>earth_native.dll</Link>
+      <Pack>true</Pack>
+      <PackagePath>runtimes/win-x64/native</PackagePath>
+    </None>
+    <None Include="$(NativeLibDir)/libearth_native.dylib" Condition="Exists('$(NativeLibDir)/libearth_native.dylib')">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>libearth_native.dylib</Link>
+      <Pack>true</Pack>
+      <PackagePath>runtimes/osx-x64/native</PackagePath>
+    </None>
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Earth.Tests/Earth.Tests.csproj" />
+  <Project Path="Earth/Earth.csproj" />
+</Solution>

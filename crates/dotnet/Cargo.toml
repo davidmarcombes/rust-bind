@@ -1,0 +1,21 @@
+[package]
+name = "dotnet"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+name = "earth_native"
+crate-type = ["cdylib", "staticlib", "lib"]
+
+[dependencies]
+# Internal dependencies
+nucleus = { workspace = true }
+
+# Interoptopus
+interoptopus = { workspace = true }
+interoptopus_backend_csharp = "0.14"
+log = { workspace = true }
+tokio = { workspace = true }
+
+[build-dependencies]
